@@ -54,7 +54,6 @@
     .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .hud-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; background: #f1f8fb; border-radius: 11px; color: #678396; font-size: .76rem; font-weight: 850; white-space: nowrap; }
     .hud-chip strong { color: var(--ink); font-size: .84rem; }
-    .level-dot { width: 7px; height: 7px; border-radius: 50%; background: #49bd99; }
     .lives { letter-spacing: 1px; color: #ff937d; font-size: .98rem; }
     .sky-field { position: relative; isolation: isolate; overflow: hidden; height: clamp(390px, 61vh, 570px); min-height: 390px; border-radius: 17px; background: linear-gradient(165deg,#95e1ec 0%,#b4edf1 43%,#d7f7f4 100%); }
     .sky-field::before, .sky-field::after { content: ""; position: absolute; z-index: -1; border-radius: 100px; background: rgba(255,255,255,.45); pointer-events: none; }
@@ -83,8 +82,6 @@
     .raindrop.is-target .drop-fill { stroke:rgba(255,255,255,.9); stroke-width:2.8; }
     .raindrop.popping { animation: pop .24s ease-out forwards; pointer-events: none; }
     @keyframes pop { to { opacity:0; scale:1.4; rotate:10deg; } }
-    .status-message { position: absolute; z-index: 5; top: 15px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 8px 13px; border: 1px solid rgba(255,255,255,.7); border-radius: 99px; background: rgba(255,255,255,.78); color: var(--deep); font-size: .8rem; font-weight: 850; text-align: center; box-shadow: 0 5px 14px rgba(42,111,140,.08); transition: opacity .2s, transform .2s; pointer-events:none; }
-    .status-message.hidden { opacity:0; transform: translate(-50%,-7px); }
     .start-overlay { position: absolute; z-index: 10; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(23,66,87,.29); backdrop-filter: blur(5px); }
     .start-overlay[hidden] { display: none; }
     .overlay-card { width: min(350px,100%); padding: 25px 23px 22px; border: 1px solid rgba(255,255,255,.92); border-radius: 23px; background: rgba(255,255,255,.95); box-shadow: 0 19px 60px rgba(24,72,94,.22); text-align: center; }
@@ -109,10 +106,6 @@
     .key.enter:hover { background:#28627f; }
     .hint { display:flex; align-items:flex-start; gap:8px; padding:12px 10px 0; color:#8097a7; font-size:.74rem; line-height:1.5; }
     .hint-icon { flex:0 0 auto; }
-    .progress-wrap { margin-top:auto; padding-top:17px; }
-    .progress-label { display:flex; justify-content:space-between; color:#7590a0; font-size:.73rem; font-weight:800; margin-bottom:7px; }
-    .progress-track { height:7px; border-radius:99px; background:#e9f3f6; overflow:hidden; }
-    .progress-bar { width:0%; height:100%; border-radius:99px; background:linear-gradient(90deg,#4bc6a1,#82d8c0); transition:width .25s; }
     .below-row { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; padding:0 2px 28px; color:#7c93a2; font-size:.78rem; }
     .below-row span { display:inline-flex; align-items:center; gap:7px; }
     .below-row strong { color:#4f7186; }
@@ -132,7 +125,7 @@
     .sun-drop.popping{animation:sunPop .38s ease-out forwards;pointer-events:none}
     .sky-field.sun-drying .cloud{opacity:.15;transition:opacity .4s}
     @keyframes rayTurn{to{transform:rotate(360deg)}}@keyframes sunDrift{from{margin-top:-2px}to{margin-top:4px}}@keyframes sunPop{to{opacity:0;scale:1.6;rotate:12deg}}
-    @media(max-width:680px){.page-heading{padding:6px 0 8px}.raindrop{width:68px;height:82px}.sun-drop{width:70px;height:70px}.sky-field{height:clamp(300px,43vh,430px);min-height:300px}.answer-card{padding:11px}.answer-display{min-height:52px}.key{min-height:42px}.key.enter{min-height:42px}.play-layout{gap:8px}.progress-wrap{padding-top:8px}}
+    @media(max-width:680px){.page-heading{padding:6px 0 8px}.raindrop{width:68px;height:82px}.sun-drop{width:70px;height:70px}.sky-field{height:clamp(300px,43vh,430px);min-height:300px}.answer-card{padding:11px}.answer-display{min-height:52px}.key{min-height:42px}.key.enter{min-height:42px}.play-layout{gap:8px}}
     @media(max-width:860px) {
       .play-layout { grid-template-columns:minmax(0,1fr) 250px; gap:12px; }
       .answer-card { padding:17px 13px 14px; }
@@ -168,8 +161,30 @@
       .key { min-height:46px; }
       .key.enter { min-height:46px; }
       .hint { padding-top:10px; }
-      .progress-wrap { padding-top:14px; }
+
       .below-row { padding-bottom:20px; }
+    }
+
+    /* Compact keypad spacing so the controls take up less screen space. */
+    .answer-card { padding:10px; }
+    .answer-display { min-height:48px; font-size:1.55rem; border-radius:12px; }
+    .keypad { gap:4px; margin-top:7px; }
+    .key { min-height:38px; border-radius:9px; font-size:.98rem; box-shadow:0 1px 0 #e6f0f5; }
+    .key.utility { font-size:.76rem; }
+    .key.enter { min-height:38px; font-size:.82rem; }
+    @media(max-width:680px) {
+      .stage-card { padding:7px; }
+      .hud { min-height:38px; padding:0 1px 5px; }
+      .hud-chip { padding:5px 7px; font-size:.66rem; }
+      .sky-field { height:clamp(250px,36vh,340px); min-height:250px; }
+      .answer-card { padding:8px; border-radius:16px; }
+      .answer-display { min-height:40px; font-size:1.4rem; }
+      .keypad { gap:4px; margin-top:6px; }
+      .key, .key.enter { min-height:34px; }
+      .key { font-size:.92rem; }
+      .key.utility { font-size:.72rem; }
+      .key.enter { font-size:.78rem; }
+      .clear-btn { right:6px; top:5px; }
     }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
   </style>
@@ -202,7 +217,6 @@
         <div class="stage-card">
           <div class="hud">
             <div class="hud-group">
-              <span class="hud-chip"><span class="level-dot"></span> LEVEL <strong id="level-value">1</strong></span>
               <span class="hud-chip">SCORE <strong id="score-value">0</strong></span>
             </div>
             <div class="hud-group">
@@ -211,7 +225,6 @@
           </div>
           <div class="sky-field" id="sky-field" aria-label="Falling math questions">
             <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
-            <div id="status-message" class="status-message hidden" role="status" aria-live="polite">You’ve got this!</div>
             <div class="rain-line" aria-label="Waterline"></div>
             <div class="start-overlay" id="start-overlay">
               <div class="overlay-card">
@@ -233,10 +246,6 @@
             <button class="key" type="button" data-key="1">1</button><button class="key" type="button" data-key="2">2</button><button class="key" type="button" data-key="3">3</button>
             <button class="key utility" type="button" data-key="clear">Clear</button><button class="key" type="button" data-key="0">0</button><button class="key utility" type="button" data-key="back">⌫</button>
             <button class="key enter" type="button" data-key="enter">ENTER <span aria-hidden="true">↵</span></button>
-          </div>
-            <div class="progress-wrap">
-            <div class="progress-label"><span>Next level</span><span id="progress-text">0 / 50 points</span></div>
-            <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
           </div>
         </aside>
       </section>
@@ -277,7 +286,6 @@
       const overlay = el('start-overlay');
       const answerDisplay = el('answer-display');
       const answerValue = el('answer-value');
-      const statusMessage = el('status-message');
       const soundElements = {
         start: el('sound-start'), correct: el('sound-correct'), wrong: el('sound-wrong'),
         miss: el('sound-miss'), level: el('sound-level'), over: el('sound-over'), click: el('sound-click')
@@ -294,9 +302,7 @@
       let lastFrame = 0;
       let answerBuffer = '';
       const soundOn = true;
-      let statusTimeout = 0;
       const mode = 'mixed';
-      let lastLevel = 1;
       let fieldHeight = 450;
       let fieldWidth = 700;
       let animationId = 0;
@@ -405,12 +411,10 @@
         node.style.left = `${drop.x}px`;
         node.style.top = '0px';
         node.style.transform = `translate3d(0, ${drop.y}px, 0)`;
-        node.addEventListener('click', () => setStatus(`Bonus sun: ${drop.text}`, 1200));
         field.appendChild(node);
         drops.push(drop);
         rainPressure = 0;
         dropsSinceSun = 0;
-        setStatus('A sunshine bonus! ☀️', 1500);
       }
       function syncFieldSize() {
         const rect = field.getBoundingClientRect();
@@ -422,35 +426,16 @@
         });
       }
       function updateHUD() {
-        const diff = currentDifficulty();
         el('score-value').textContent = score;
-        el('level-value').textContent = diff.level;
         const heartText = Array.from({ length: CONFIG.initialLives }, (_, i) => i < lives ? '♥' : '♡').join(' ');
         el('lives-value').textContent = heartText;
         el('lives-value').setAttribute('aria-label', `${lives} of ${CONFIG.initialLives} lives remaining`);
-        const threshold = CONFIG.scoreThresholds[diff.level] ?? null;
-        if (threshold === null) {
-          el('progress-text').textContent = 'Max level!';
-          el('progress-bar').style.width = '100%';
-        } else {
-          const previous = CONFIG.scoreThresholds[diff.level - 1];
-          const span = threshold - previous;
-          const progress = Math.max(0, Math.min(100, ((score - previous) / span) * 100));
-          el('progress-text').textContent = `${Math.max(0, score - previous)} / ${span} points`;
-          el('progress-bar').style.width = `${progress}%`;
-        }
         el('pause-toggle').disabled = !(state === 'playing' || state === 'paused');
         el('pause-label').textContent = state === 'paused' ? 'Resume' : 'Pause';
       }
       function updateAnswerDisplay() {
         answerValue.textContent = answerBuffer || '—';
         answerDisplay.classList.toggle('empty', answerBuffer.length === 0);
-      }
-      function setStatus(message, duration = 1500) {
-        statusMessage.textContent = message;
-        statusMessage.classList.remove('hidden');
-        clearTimeout(statusTimeout);
-        statusTimeout = setTimeout(() => statusMessage.classList.add('hidden'), duration);
       }
       function announce(message) { el('sr-announcer').textContent = message; }
       function showOverlay(title, copy, buttonText, emoji, tip) {
@@ -468,7 +453,7 @@
       }
       function resetGame() {
         clearTimeout(breatherTimeout);
-        score = 0; lives = CONFIG.initialLives; streak = 0; bestStreak = 0; spawnClock = 0; answerBuffer = ''; lastLevel = 1; nextDropId = 1; rainPressure = 0; dropsSinceSun = 0;
+        score = 0; lives = CONFIG.initialLives; streak = 0; bestStreak = 0; spawnClock = 0; answerBuffer = ''; nextDropId = 1; rainPressure = 0; dropsSinceSun = 0;
         clearDrops(); updateAnswerDisplay(); updateHUD();
       }
       function startGame() {
@@ -479,7 +464,6 @@
         syncFieldSize();
         makeDrop();
         spawnClock = 900;
-        statusMessage.classList.add('hidden');
         if (!animationId) animationId = requestAnimationFrame(gameLoop);
         updateHUD();
       }
@@ -497,7 +481,7 @@
       }
       function finishGame() {
         state = 'over';
-        const copy = `You scored ${score} points and reached level ${difficultyLevel()}. ${score >= 100 ? 'Fantastic focus!' : 'Every drop is practice — let’s grow that score next round!'}`;
+        const copy = `You scored ${score} points. ${score >= 100 ? 'Fantastic focus!' : 'Every drop is practice — let’s grow that score next round!'}`;
         showOverlay('Lovely playing!', copy, 'Play again ↻', '🌈', `Best streak this round: ${bestStreak}.`);
         playSound('over');
         updateHUD();
@@ -509,19 +493,10 @@
         // Example future integration: ScoreService.save(summary) or DailyChallenge.record(summary).
         void summary;
       }
-      function maybeLevelUp() {
-        const level = difficultyLevel();
-        if (level > lastLevel) {
-          lastLevel = level;
-          playSound('level');
-          setStatus(`Level ${level}! The rain is getting quicker!`, 2100);
-          announce(`Level ${level}. The rain is getting quicker.`);
-        }
-      }
       function catchDrop(drop) {
         if (!drop || drop.resolved || state !== 'playing') return;
-        drop.resolved = true;
         if (drop.kind === 'sun') {
+          drop.resolved = true;
           // Solving the rare sun dries up the field and gives the player a brief clear-sky break.
           clearDrops();
           score += CONFIG.pointsPerCatch + 15 + Math.min(10, Math.max(0, streak - 2));
@@ -530,7 +505,6 @@
           rainPressure = 0; dropsSinceSun = 0; spawnClock = 0;
           answerBuffer = ''; updateAnswerDisplay(); updateHUD();
           playSound('level');
-          setStatus('Sunshine! The sky is dry! ☀️', 1400);
           announce(`Sunshine bonus! The sky is clear. Score ${score}.`);
           field.classList.add('sun-drying');
           if (animationId) cancelAnimationFrame(animationId);
@@ -548,32 +522,41 @@
           }, 900);
           return;
         }
-        drop.node.classList.add('popping');
-        setTimeout(() => drop.node.remove(), 240);
-        drops = drops.filter(item => item !== drop);
-        score += CONFIG.pointsPerCatch + Math.min(10, Math.max(0, streak - 2));
-        streak += 1;
-        rainPressure = Math.max(0, rainPressure - 0.8);
-        bestStreak = Math.max(bestStreak, streak);
-        maybeLevelUp();
+        catchMatchingDrops([drop]);
+      }
+      function catchMatchingDrops(matchingDrops) {
+        if (state !== 'playing') return;
+        const activeDrops = matchingDrops.filter(drop => !drop.resolved && drop.kind !== 'sun');
+        if (!activeDrops.length) return;
+        activeDrops.forEach(drop => {
+          drop.resolved = true;
+          drop.node.classList.add('popping');
+          setTimeout(() => drop.node.remove(), 240);
+          score += CONFIG.pointsPerCatch + Math.min(10, Math.max(0, streak - 2));
+          streak += 1;
+          rainPressure = Math.max(0, rainPressure - 0.8);
+          bestStreak = Math.max(bestStreak, streak);
+        });
+        const resolvedIds = new Set(activeDrops.map(drop => drop.id));
+        drops = drops.filter(drop => !resolvedIds.has(drop.id));
         updateHUD();
         playSound('correct');
-        setStatus(streak >= 3 ? `Nice streak! ×${streak} 🌟` : 'Pop! ✨', 900);
-        announce(`Correct! ${drop.text}. Score ${score}.`);
+        const answersCleared = activeDrops.length;
+        const questionText = activeDrops.map(drop => drop.text).join(', ');
+        announce(`Correct! Cleared ${answersCleared} ${answersCleared === 1 ? 'question' : 'questions'}: ${questionText}. Score ${score}.`);
         answerBuffer = ''; updateAnswerDisplay();
       }
       function submitAnswer() {
-        if (state !== 'playing') return;
-        if (!answerBuffer.length) { setStatus('Type a number first 😊', 1200); return; }
+        if (state !== 'playing' || !answerBuffer.length) return;
         const answer = Number(answerBuffer);
         const matches = drops.filter(drop => !drop.resolved && drop.answer === answer);
         if (matches.length) {
           const sunMatch = matches.find(drop => drop.kind === 'sun');
-          catchDrop(sunMatch || matches.sort((a,b) => b.y - a.y)[0]);
+          if (sunMatch) catchDrop(sunMatch);
+          else catchMatchingDrops(matches);
         } else {
           streak = 0;
           playSound('wrong');
-          setStatus('Not quite — look at the drops and try again.', 1550);
           announce('Not quite. Try another answer.');
           answerBuffer = ''; updateAnswerDisplay();
           answerDisplay.animate?.([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}], {duration:180});
@@ -604,7 +587,6 @@
           return;
         }
         state = 'breather';
-        setStatus('Splash! Take a breath — the sky is clearing. 💧', 1500);
         // Make a small wave ripple at the waterline during the pause.
         field.classList.add('splashing');
         breatherTimeout = window.setTimeout(() => {
