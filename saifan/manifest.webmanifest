@@ -1,0 +1,23 @@
+{
+  "id": "./index.html",
+  "name": "Math Sprout — Little games, big growth",
+  "short_name": "Math Sprout",
+  "description": "A playful little garden of brain games for kids.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f4fbff",
+  "theme_color": "#f4fbff",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src": "./assets/icons/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/icons/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/icons/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Raindrops", "short_name": "Raindrops", "url": "./games/raindrops.html", "icons": [{"src": "./assets/icons/app-icon-192.png", "sizes": "192x192"}]},
+    {"name": "Memory Matrix", "short_name": "Memory Matrix", "url": "./games/memory-matrix.html", "icons": [{"src": "./assets/icons/app-icon-192.png", "sizes": "192x192"}]}
+  ]
+}

@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/app-icon-192.png">
   <meta name="theme-color" content="#dff7fc">
   <meta name="description" content="Play Raindrops, a friendly adaptive math game for multiplication and division facts from 0 to 10.">
   <title>Raindrops — Math Sprout</title>
@@ -56,25 +60,32 @@
     .sky-field::before, .sky-field::after { content: ""; position: absolute; z-index: -1; border-radius: 100px; background: rgba(255,255,255,.45); pointer-events: none; }
     .sky-field::before { width: 200px; height: 37px; left: 8%; top: 22%; box-shadow: 20px 9px 0 -4px rgba(255,255,255,.25); }
     .sky-field::after { width: 156px; height: 29px; right: 5%; top: 36%; opacity: .65; }
-    .sun-glow { position: absolute; z-index: -1; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,235,174,.32); top: 6%; right: 11%; }
+    .sun-glow { position: absolute; z-index: 0; width: 88px; height: 88px; border-radius: 50%; top: 5%; right: 8%; pointer-events:none; opacity:.95; background:repeating-conic-gradient(from 0deg, #ffc94f 0deg 11deg, transparent 11deg 30deg); filter:drop-shadow(0 4px 7px rgba(179,137,34,.12)); animation:sunFloat 6s ease-in-out infinite; }
+    .sun-glow::before { content:""; position:absolute; inset:14px; border-radius:50%; background:radial-gradient(circle at 32% 28%, #fff5b8 0 9%, #ffdc65 34%, #ffb945 100%); border:3px solid rgba(255,255,255,.7); box-shadow:inset 0 -4px 0 rgba(208,129,28,.12); }
+    .sun-glow::after { content:""; position:absolute; width:8px; height:8px; top:33px; left:29px; border-radius:50%; background:#9f6a28; box-shadow:20px 0 #9f6a28; }
+    @keyframes sunFloat { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-5px) rotate(3deg); } }
     .cloud { position: absolute; z-index: -1; height: 28px; border-radius: 30px; background: rgba(255,255,255,.42); }
     .cloud::before,.cloud::after { content:""; position:absolute; bottom:8px; border-radius:50%; background:inherit; }
     .cloud::before { left:18px; width:35px; height:35px; } .cloud::after { left:45px; width:44px; height:44px; }
     .cloud-a { width:100px; top:13%; left:44%; } .cloud-b { width:115px; top:58%; left:5%; opacity:.6; }
-    .rain-line { position: absolute; z-index: 0; bottom: 0; left: 0; right: 0; height: 45px; border-top: 3px dashed rgba(255,255,255,.7); background: linear-gradient(180deg,rgba(133,215,218,.05),rgba(104,198,202,.42)); }
-    .rain-line span { position:absolute; right:13px; top:13px; color:rgba(27,91,108,.6); font-size:.67rem; font-weight:900; letter-spacing:.09em; }
-    .raindrop { position: absolute; z-index: 2; width: 82px; height: 96px; padding: 0; border: 0; background: transparent; filter: drop-shadow(0 4px 0 rgba(255,255,255,.7)); transition: filter .15s; user-select: none; }
+    .rain-line { position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; height: 34px; border-top: 5px solid #238ea3; background:linear-gradient(180deg,rgba(60,180,190,.2),rgba(44,153,169,.55)); box-shadow:0 -3px 0 rgba(255,255,255,.8), 0 -8px 15px rgba(24,112,137,.1); pointer-events:none; }
+    .rain-line::before { content:""; position:absolute; left:0; right:0; top:-8px; height:5px; background:repeating-linear-gradient(90deg,rgba(255,255,255,.95) 0 24px,rgba(255,255,255,.2) 24px 42px); opacity:.9; }
+    .rain-line::after { content:""; position:absolute; left:0; right:0; top:2px; height:3px; background:rgba(25,124,147,.42); }
+    .sky-field.splashing .rain-line { animation: splashWave .7s ease-in-out 2; }
+    @keyframes splashWave { 0%,100% { transform:translateY(0); filter:brightness(1); } 50% { transform:translateY(-5px); filter:brightness(1.15); } }
+    .raindrop { position: absolute; z-index: 2; width: 82px; height: 96px; padding: 0; border: 0; background: transparent; filter: drop-shadow(0 4px 0 rgba(255,255,255,.7)); transition: filter .16s; user-select: none; will-change: transform; transform: translate3d(0,0,0); }
     .raindrop:hover { filter: drop-shadow(0 5px 0 rgba(255,255,255,.7)) drop-shadow(0 6px 8px rgba(20,70,93,.12)); }
-    .drop-outer, .drop-inner { position:absolute; inset:0; clip-path: polygon(50% 0%, 68% 19%, 88% 41%, 98% 60%, 96% 75%, 85% 89%, 68% 97%, 50% 100%, 32% 97%, 15% 89%, 4% 75%, 2% 60%, 12% 41%, 32% 19%); }
-    .drop-outer { background: rgba(255,255,255,.98); }
-    .drop-inner { inset: 4px; background: #214d65; display:flex; align-items:center; justify-content:center; color:white; }
-    .raindrop[data-tone="blue"] .drop-inner { background: #277e9e; }
-    .raindrop[data-tone="yellow"] .drop-inner { background: #ffd15c; color: #24465b; }
-    .raindrop[data-tone="mint"] .drop-inner { background: #3a9b91; }
-    .drop-question { font-size: 1.04rem; line-height: 1.1; font-weight: 900; letter-spacing: -.03em; text-align:center; padding-top: 4px; }
-    .raindrop.is-target .drop-inner { box-shadow: inset 0 0 0 3px rgba(255,255,255,.22); }
+    .drop-shape { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .drop-border { fill:rgba(255,255,255,.98); }
+    .drop-fill { fill:#214d65; stroke:rgba(255,255,255,.28); stroke-width:1; }
+    .raindrop[data-tone="blue"] .drop-fill { fill:#277e9e; }
+    .raindrop[data-tone="yellow"] .drop-fill { fill:#ffd15c; }
+    .raindrop[data-tone="mint"] .drop-fill { fill:#3a9b91; }
+    .drop-question { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.04rem; line-height:1.1; font-weight:900; letter-spacing:-.03em; text-align:center; color:white; padding:9px 7px 0; text-shadow:0 1px 1px rgba(15,54,70,.18); }
+    .raindrop[data-tone="yellow"] .drop-question { color:#24465b; text-shadow:none; }
+    .raindrop.is-target .drop-fill { stroke:rgba(255,255,255,.9); stroke-width:2.8; }
     .raindrop.popping { animation: pop .24s ease-out forwards; pointer-events: none; }
-    @keyframes pop { to { opacity:0; transform:scale(1.4) rotate(10deg); } }
+    @keyframes pop { to { opacity:0; scale:1.4; rotate:10deg; } }
     .status-message { position: absolute; z-index: 5; top: 15px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 8px 13px; border: 1px solid rgba(255,255,255,.7); border-radius: 99px; background: rgba(255,255,255,.78); color: var(--deep); font-size: .8rem; font-weight: 850; text-align: center; box-shadow: 0 5px 14px rgba(42,111,140,.08); transition: opacity .2s, transform .2s; pointer-events:none; }
     .status-message.hidden { opacity:0; transform: translate(-50%,-7px); }
     .start-overlay { position: absolute; z-index: 10; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(23,66,87,.29); backdrop-filter: blur(5px); }
@@ -86,12 +97,11 @@
     .primary-btn { border: 0; border-radius: 13px; min-height: 47px; padding: 0 19px; background: var(--ink); color: white; font-size: .9rem; font-weight: 850; box-shadow: 0 6px 13px rgba(23,51,74,.15); }
     .primary-btn:hover { background: #275a77; }
     .overlay-tip { margin-top: 13px; color: #8aa0ae; font-size: .74rem; }
-    .answer-card { padding: 21px 17px 17px; display:flex; flex-direction:column; }
-    .answer-heading { margin:0; font-size:1.1rem; letter-spacing:-.025em; }
-    .answer-description { margin:5px 0 17px; color:var(--muted); font-size:.8rem; line-height:1.5; }
+    .answer-card { padding: 15px 15px 14px; display:flex; flex-direction:column; }
+    .answer-heading, .answer-description { display:none; }
     .answer-display { position:relative; display:flex; align-items:center; justify-content:center; min-height:72px; background:#edf8fb; border:1px solid #e2f1f5; border-radius:15px; color:var(--ink); font-size:2rem; font-weight:900; letter-spacing:.04em; }
     .answer-display.empty { color:#b5cbd5; }
-    .answer-display small { position:absolute; left:12px; bottom:9px; color:#8ca7b5; font-size:.58rem; letter-spacing:.1em; font-weight:900; }
+    .answer-display small { display:none; }
     .clear-btn { position:absolute; right:9px; top:8px; border:0; background:transparent; color:#8ea9b7; font-size:1rem; line-height:1; padding:4px; }
     .keypad { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:12px; }
     .key { min-height:51px; border:1px solid #e0edf3; border-radius:12px; background:#f5fbfd; color:#287c9a; font-size:1.08rem; font-weight:900; box-shadow:0 2px 0 #e6f0f5; transition: transform .1s, background .1s; }
@@ -135,6 +145,9 @@
       .hud-chip { font-size:.69rem; padding:7px 8px; }
       .sky-field { height:clamp(340px, 51vh, 470px); min-height:340px; border-radius:14px; }
       .raindrop { width:73px; height:86px; }
+      .sun-glow { width:65px; height:65px; top:5%; right:6%; }
+      .sun-glow::before { inset:10px; }
+      .sun-glow::after { top:24px; left:22px; width:6px; height:6px; box-shadow:15px 0 #9f6a28; }
       .drop-question { font-size:.92rem; }
       .answer-card { border-radius:20px; padding:16px; }
       .answer-heading { font-size:1.05rem; }
@@ -156,6 +169,7 @@
       <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Home</a>
       <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">🌱</span><span>math sprout</span></a>
       <div class="top-actions">
+        <button class="icon-btn" id="install-btn" type="button">⬇ Install</button>
         <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sounds off"><span id="sound-icon" aria-hidden="true">🔊</span><span id="sound-label">Sound on</span></button>
         <button class="icon-btn" id="pause-toggle" type="button" aria-label="Pause game" disabled><span aria-hidden="true">Ⅱ</span> <span id="pause-label">Pause</span></button>
       </div>
@@ -191,9 +205,9 @@
             </div>
           </div>
           <div class="sky-field" id="sky-field" aria-label="Falling math questions">
-            <div class="sun-glow"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+            <div class="sun-glow" aria-hidden="true"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
             <div id="status-message" class="status-message hidden" role="status" aria-live="polite">You’ve got this!</div>
-            <div class="rain-line"><span>WATERLINE</span></div>
+            <div class="rain-line" aria-label="Waterline"></div>
             <div class="start-overlay" id="start-overlay">
               <div class="overlay-card">
                 <div class="overlay-emoji" id="overlay-emoji">🌦️</div>
@@ -207,9 +221,7 @@
         </div>
 
         <aside class="answer-card" aria-label="Answer keypad">
-          <h2 class="answer-heading">Catch the answer!</h2>
-          <p class="answer-description">Type the answer to any drop you can solve.</p>
-          <div class="answer-display empty" id="answer-display" aria-live="polite"><small>YOUR ANSWER</small><span id="answer-value">—</span><button class="clear-btn" id="clear-answer" type="button" aria-label="Clear answer">×</button></div>
+          <div class="answer-display empty" id="answer-display" aria-live="polite"><span id="answer-value">—</span><button class="clear-btn" id="clear-answer" type="button" aria-label="Clear answer">×</button></div>
           <div class="keypad" id="keypad" aria-label="Number keypad">
             <button class="key" type="button" data-key="7">7</button><button class="key" type="button" data-key="8">8</button><button class="key" type="button" data-key="9">9</button>
             <button class="key" type="button" data-key="4">4</button><button class="key" type="button" data-key="5">5</button><button class="key" type="button" data-key="6">6</button>
@@ -237,6 +249,7 @@
   <audio id="sound-over" src="../assets/audio/game-over.wav" preload="auto"></audio>
   <audio id="sound-click" src="../assets/audio/click.wav" preload="auto"></audio>
 
+  <script src="../pwa.js" defer></script>
   <script>
     (() => {
       'use strict';
@@ -267,7 +280,8 @@
         miss: el('sound-miss'), level: el('sound-level'), over: el('sound-over'), click: el('sound-click')
       };
       const tones = ['blue', 'navy', 'mint', 'yellow'];
-      let state = 'ready'; // ready | playing | paused | over
+      let state = 'ready'; // ready | playing | breather | paused | over
+      let breatherTimeout = 0;
       let score = 0;
       let lives = CONFIG.initialLives;
       let streak = 0;
@@ -351,7 +365,8 @@
           operation = roll < 0.47 ? 'multiply' : roll < 0.88 ? 'divide' : roll < 0.94 ? 'add' : 'subtract';
         }
         if (operation === 'multiply' || operation === 'divide') return randomTableQuestion(operation);
-        const max = Math.min(30, 10 + (difficultyLevel() - 1) * 4);
+        // Addition and subtraction grow steadily from small sums to larger mental-math facts.
+        const max = Math.min(100, 10 + (difficultyLevel() - 1) * 10);
         let a = randomInt(0, max), b = randomInt(0, max);
         if (operation === 'subtract' && b > a) [a, b] = [b, a];
         return operation === 'add'
@@ -365,7 +380,7 @@
         node.className = 'raindrop';
         node.dataset.tone = tones[randomInt(0, tones.length - 1)];
         node.setAttribute('aria-label', `Question ${question.text}`);
-        node.innerHTML = `<span class="drop-outer"><span class="drop-inner"><span class="drop-question">${question.text}</span></span></span>`;
+        node.innerHTML = `<svg class="drop-shape" viewBox="0 0 82 96" aria-hidden="true" focusable="false"><path class="drop-border" d="M41 3 C31 18 7 43 7 59 C7 78 22 92 41 92 C60 92 75 78 75 59 C75 43 51 18 41 3 Z"/><path class="drop-fill" d="M41 8 C32 22 12 45 12 59 C12 75 25 87 41 87 C57 87 70 75 70 59 C70 45 50 22 41 8 Z"/></svg><span class="drop-question">${question.text}</span>`;
         const margin = 5;
         const left = randomInt(margin, Math.max(margin, Math.floor(fieldWidth - 90)));
         const drop = {
@@ -374,7 +389,8 @@
           height: 96, resolved: false
         };
         node.style.left = `${drop.x}px`;
-        node.style.top = `${drop.y}px`;
+        node.style.top = `0px`;
+        node.style.transform = `translate3d(0, ${drop.y}px, 0)`;
         node.addEventListener('click', () => {
           // Tapping a drop puts its answer into the keypad focus without revealing the answer.
           answerDisplay.classList.remove('empty');
@@ -411,7 +427,7 @@
           el('progress-text').textContent = `${Math.max(0, score - previous)} / ${span} points`;
           el('progress-bar').style.width = `${progress}%`;
         }
-        el('pause-toggle').disabled = state === 'ready' || state === 'over';
+        el('pause-toggle').disabled = !(state === 'playing' || state === 'paused');
         el('pause-label').textContent = state === 'paused' ? 'Resume' : 'Pause';
         el('focus-label').textContent = mode === 'tables' ? 'Multiplication & division tables' : mode === 'multiply' ? 'Multiplication tables 0–10' : mode === 'divide' ? 'Exact division facts' : 'Addition, subtraction & tables';
       }
@@ -440,6 +456,7 @@
         drops = [];
       }
       function resetGame() {
+        clearTimeout(breatherTimeout);
         score = 0; lives = CONFIG.initialLives; streak = 0; bestStreak = 0; spawnClock = 0; answerBuffer = ''; lastLevel = 1; nextDropId = 1;
         clearDrops(); updateAnswerDisplay(); updateHUD();
       }
@@ -535,14 +552,30 @@
       }
       function missDrop(drop) {
         if (state !== 'playing' || drop.resolved) return;
+        // A single splash costs one life and clears the entire sky, giving the player a short breather.
         drop.resolved = true;
-        drop.node.remove();
-        drops = drops.filter(item => item !== drop);
+        clearDrops();
         lives -= 1; streak = 0; answerBuffer = ''; updateAnswerDisplay(); updateHUD();
         playSound('miss');
-        setStatus(`Oops! ${drop.text} slipped away.`, 1600);
-        announce(`A drop was missed. ${lives} lives remaining.`);
-        if (lives <= 0) finishGame();
+        announce(`A drop reached the waterline. ${lives} lives remaining.`);
+        if (lives <= 0) {
+          finishGame();
+          return;
+        }
+        state = 'breather';
+        setStatus('Splash! Take a breath — the sky is clearing. 💧', 1500);
+        // Make a small wave ripple at the waterline during the pause.
+        field.classList.add('splashing');
+        breatherTimeout = window.setTimeout(() => {
+          field.classList.remove('splashing');
+          if (state !== 'breather') return;
+          state = 'playing';
+          spawnClock = 0;
+          lastFrame = performance.now();
+          makeDrop();
+          animationId = requestAnimationFrame(gameLoop);
+          updateHUD();
+        }, 1550);
       }
       function gameLoop(now) {
         animationId = 0;
@@ -559,10 +592,10 @@
         for (const drop of drops) {
           if (drop.resolved) continue;
           drop.y += drop.speed * diff.speed * dt;
-          drop.node.style.top = `${drop.y}px`;
-          if (drop.y + drop.height >= fieldHeight - 35) toMiss.push(drop);
+          drop.node.style.transform = `translate3d(0, ${drop.y.toFixed(2)}px, 0)`;
+          if (drop.y + drop.height >= fieldHeight - 32) toMiss.push(drop);
         }
-        toMiss.forEach(missDrop);
+        if (toMiss.length) missDrop(toMiss[0]);
         if (state === 'playing') animationId = requestAnimationFrame(gameLoop);
       }
       function setMode(nextMode) {
