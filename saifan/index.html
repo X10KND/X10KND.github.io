@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6fbff">
+  <meta name="description" content="Small, joyful math games for curious minds. Start with Raindrops and make multiplication and division facts stick.">
+  <title>Math Sprout — Little games, big growth</title>
+  <style>
+    :root {
+      --ink: #172d47;
+      --muted: #687c94;
+      --sky: #e9f7ff;
+      --paper: #ffffff;
+      --line: #deebf4;
+      --blue: #2b9ec4;
+      --blue-deep: #167ca4;
+      --mint: #c9f3e5;
+      --yellow: #ffd972;
+      --coral: #ff947b;
+      --lavender: #e4dcff;
+      --shadow: 0 18px 55px rgba(31, 84, 117, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: ui-rounded, "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 6% 12%, rgba(201,243,229,.55) 0 105px, transparent 106px),
+        radial-gradient(circle at 93% 24%, rgba(255,217,114,.23) 0 140px, transparent 141px),
+        linear-gradient(180deg, #f7fcff 0%, #fbfdff 55%, #f4fbff 100%);
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #2b9ec4; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 1.15rem; font-weight: 850; letter-spacing: -.04em; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: #12334a; background: var(--yellow); box-shadow: inset 0 -3px rgba(133,91,0,.08); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .top-note { color: var(--muted); font-size: .9rem; font-weight: 650; display: flex; gap: 8px; align-items: center; }
+    .top-note span { width: 8px; height: 8px; border-radius: 99px; background: #45c79e; box-shadow: 0 0 0 4px #dff8ed; }
+    .hero { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 42px; padding: 48px 0 55px; }
+    .eyebrow { width: fit-content; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #d9eee9; background: rgba(255,255,255,.76); border-radius: 99px; color: #337d73; font-size: .8rem; font-weight: 800; letter-spacing: .03em; }
+    h1 { font-size: clamp(2.6rem, 5.3vw, 4.7rem); line-height: .99; letter-spacing: -.065em; margin: 22px 0 19px; max-width: 620px; }
+    h1 .accent { position: relative; color: var(--blue-deep); white-space: nowrap; }
+    h1 .accent::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 2px; height: 14px; border-radius: 20px; background: #c8f2e6; transform: rotate(-1.7deg); }
+    .hero-copy { max-width: 520px; color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.12rem); line-height: 1.75; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; align-items: center; }
+    .btn { min-height: 49px; border-radius: 15px; padding: 0 20px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; text-decoration: none; border: 0; font: inherit; font-weight: 800; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--ink); color: white; box-shadow: 0 9px 18px rgba(23,45,71,.16); }
+    .btn-primary:hover { background: #234d70; box-shadow: 0 12px 23px rgba(23,45,71,.2); }
+    .btn-secondary { color: var(--ink); background: #fff; border: 1px solid var(--line); }
+    .hero-footnote { display: flex; align-items: center; gap: 8px; color: #8394a6; font-size: .83rem; margin-top: 18px; }
+    .hero-visual { min-height: 395px; position: relative; display: grid; place-items: center; }
+    .visual-sun { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: #ffebad; right: 9%; top: 4%; opacity: .85; }
+    .visual-cloud { position: absolute; bottom: 36px; left: 4%; width: 152px; height: 40px; border-radius: 100px; background: #d9f4f8; opacity: .95; }
+    .visual-cloud::before, .visual-cloud::after { content: ""; position: absolute; bottom: 12px; background: inherit; border-radius: 50%; }
+    .visual-cloud::before { width: 57px; height: 57px; left: 26px; }
+    .visual-cloud::after { width: 75px; height: 75px; left: 65px; }
+    .preview-board { position: relative; z-index: 1; width: min(100%, 410px); padding: 19px; border-radius: 31px; background: rgba(255,255,255,.9); border: 1px solid #fff; box-shadow: 0 22px 58px rgba(44,113,149,.19); transform: rotate(2deg); }
+    .preview-top { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; color: #7b8da0; font-weight: 850; letter-spacing: .08em; margin-bottom: 15px; }
+    .preview-live { display: flex; align-items: center; gap: 6px; }
+    .preview-live i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #45c79e; }
+    .preview-sky { position: relative; overflow: hidden; height: 250px; border-radius: 21px 21px 12px 12px; background: linear-gradient(160deg, #95e2ed, #c7f0f4 57%, #e5fbfa); }
+    .preview-sky::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: -30px; height: 79px; border-radius: 50% 50% 0 0; background: #b9e9e3; }
+    .p-drop { position: absolute; width: 88px; height: 98px; display: grid; place-items: center; color: white; background: #254b64; clip-path: polygon(50% 0%, 69% 20%, 90% 43%, 100% 63%, 95% 80%, 80% 93%, 62% 100%, 38% 100%, 20% 93%, 5% 80%, 0 63%, 10% 43%, 31% 20%); filter: drop-shadow(0 5px 0 rgba(255,255,255,.65)); font-size: 1.06rem; font-weight: 850; line-height: 1.2; text-align: center; }
+    .p-drop small { display: block; font-size: .72rem; font-weight: 750; opacity: .95; }
+    .p1 { left: 10%; top: 17px; transform: rotate(-7deg); }
+    .p2 { right: 12%; top: 32px; transform: rotate(6deg); }
+    .p3 { left: 39%; top: 99px; width: 97px; height: 108px; background: #ffcf59; color: #294153; filter: drop-shadow(0 5px 0 rgba(255,255,255,.7)); transform: rotate(4deg); }
+    .preview-answer { position: relative; background: #e9f6fa; color: var(--ink); margin-top: 11px; border-radius: 12px; padding: 12px 15px; text-align: center; font-size: 1.3rem; font-weight: 850; }
+    .preview-answer span { color: #8fa9b6; font-size: .7rem; margin-left: 8px; }
+    .mini-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 9px; }
+    .mini-key { height: 34px; border-radius: 8px; background: #e9f5fa; display: grid; place-items: center; color: #227c9c; font-weight: 850; font-size: .85rem; }
+    .mini-key:last-child { grid-column: span 2; background: #274a61; color: white; }
+    .float-star { position: absolute; font-size: 1.3rem; color: #f4ad35; animation: bob 3.2s ease-in-out infinite; }
+    .star-a { left: 8%; top: 13%; }
+    .star-b { right: 1%; bottom: 24%; color: #7dcab8; animation-delay: -.8s; }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(10deg); } }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 18px; }
+    .section-head h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.045em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .games-section { padding: 18px 0 68px; }
+    .game-card { display: grid; grid-template-columns: 220px minmax(0,1fr) auto; gap: 24px; align-items: center; padding: 22px; border: 1px solid #e0edf5; border-radius: 25px; background: rgba(255,255,255,.91); box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+    .game-card:hover { transform: translateY(-3px); box-shadow: 0 23px 54px rgba(31,84,117,.14); }
+    .game-art { min-height: 157px; border-radius: 19px; overflow: hidden; position: relative; background: linear-gradient(145deg, #daf6fc, #f1fbff); display: grid; place-items: center; }
+    .art-sun { width: 74px; height: 74px; position: absolute; top: 13px; right: 17px; background: #ffe4a0; border-radius: 50%; }
+    .art-drop { position: absolute; top: 25px; left: 30px; width: 49px; height: 58px; background: #244e67; color: white; display: grid; place-items: center; font-size: .74rem; font-weight: 850; clip-path: polygon(50% 0%, 69% 20%, 90% 43%, 100% 63%, 95% 80%, 80% 93%, 62% 100%, 38% 100%, 20% 93%, 5% 80%, 0 63%, 10% 43%, 31% 20%); }
+    .art-drop:nth-of-type(3) { top: 63px; left: 101px; transform: rotate(5deg); background: #2f9bbd; }
+    .art-drop:nth-of-type(4) { top: 82px; left: 52px; transform: rotate(-7deg); background: #e7ba44; color: #234458; }
+    .art-puddle { position: absolute; width: 160px; height: 21px; bottom: 13px; border-radius: 50%; background: #b4e7e9; }
+    .card-kicker { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 9px; }
+    .pill { width: fit-content; font-size: .7rem; font-weight: 850; letter-spacing: .045em; text-transform: uppercase; padding: 6px 9px; border-radius: 8px; background: #e1f8ee; color: #237e67; }
+    .pill.blue { background: #e2f5fc; color: #287d9a; }
+    .game-info h3 { font-size: 1.45rem; letter-spacing: -.035em; margin: 0 0 8px; }
+    .game-info p { margin: 0; max-width: 550px; color: var(--muted); line-height: 1.65; font-size: .94rem; }
+    .game-meta { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px; font-size: .82rem; color: #6f8499; font-weight: 700; }
+    .game-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .card-action { white-space: nowrap; }
+    .promise-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; padding: 0 0 74px; }
+    .promise { display: flex; align-items: center; gap: 13px; padding: 15px 17px; border-radius: 17px; background: rgba(255,255,255,.62); border: 1px solid rgba(221,237,246,.85); }
+    .promise-icon { width: 41px; height: 41px; flex: 0 0 41px; display: grid; place-items: center; border-radius: 13px; font-size: 1.2rem; }
+    .promise:nth-child(1) .promise-icon { background: #fff0c8; }
+    .promise:nth-child(2) .promise-icon { background: #dff8ed; }
+    .promise:nth-child(3) .promise-icon { background: #e7e2ff; }
+    .promise strong { display: block; font-size: .9rem; margin-bottom: 4px; }
+    .promise small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.4; }
+    footer { border-top: 1px solid #e5eff5; color: #8192a4; font-size: .82rem; padding: 21px 0 26px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .footer-brand { font-weight: 850; color: #4d657b; }
+    @media (max-width: 850px) {
+      .hero { gap: 10px; grid-template-columns: 1fr 1fr; padding-top: 30px; }
+      .hero-visual { min-height: 340px; }
+      .preview-board { padding: 13px; }
+      .preview-sky { height: 215px; }
+      .p-drop { width: 73px; height: 83px; }
+      .p3 { width: 82px; height: 91px; }
+      .game-card { grid-template-columns: 175px minmax(0,1fr); }
+      .card-action { grid-column: 2; justify-self: start; }
+      .game-art { grid-row: span 2; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 500px); }
+      .topbar { padding: 15px 0; }
+      .top-note { font-size: .78rem; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; padding: 33px 0 30px; gap: 16px; }
+      h1 { font-size: clamp(2.65rem, 12vw, 3.65rem); margin-top: 18px; }
+      .hero-copy { font-size: 1rem; }
+      .hero-visual { min-height: 335px; margin: 0 -3px; }
+      .preview-board { width: min(92%, 365px); transform: rotate(1deg); }
+      .preview-sky { height: 210px; }
+      .visual-sun { width: 205px; height: 205px; top: 5%; right: 1%; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 8px; }
+      .games-section { padding-bottom: 42px; }
+      .game-card { grid-template-columns: 1fr; gap: 17px; padding: 15px; }
+      .game-art { min-height: 150px; grid-row: auto; }
+      .card-action { grid-column: 1; width: 100%; }
+      .card-action .btn { width: 100%; }
+      .promise-row { grid-template-columns: 1fr; gap: 10px; padding-bottom: 45px; }
+      .promise { padding: 12px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Math Sprout home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13C6.4 13 4 9.6 4 5c5.6 0 8 3.2 8 8Z" fill="#4aa989" stroke="#214d4c" stroke-width="1.2"/><path d="M12 10C12 5.5 15.2 3 20 3c.1 4.8-2.3 7.8-8 7Z" fill="#67cda5" stroke="#214d4c" stroke-width="1.2"/></svg></span>
+        <span>math sprout</span>
+      </a>
+      <div class="top-note"><span></span> A little practice goes a long way</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <div class="eyebrow"><span aria-hidden="true">✦</span> MATH PLAYTIME STARTS HERE</div>
+          <h1 id="hero-title">Little games.<br><span class="accent">Big brain</span> energy.</h1>
+          <p class="hero-copy">Build number confidence one playful round at a time. Catch the raindrops, solve the sums, and watch your skills grow — no worksheets required.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./games/raindrops.html">Play your first game <span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#games">Explore games <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-footnote"><span aria-hidden="true">🌱</span> Free to play · Made for curious minds</div>
+        </div>
+
+        <div class="hero-visual" aria-label="Illustration of math questions falling like raindrops">
+          <div class="visual-sun"></div><div class="visual-cloud"></div>
+          <span class="float-star star-a" aria-hidden="true">✦</span><span class="float-star star-b" aria-hidden="true">✳</span>
+          <div class="preview-board">
+            <div class="preview-top"><span>RAINDROPS</span><span class="preview-live"><i></i> READY TO PLAY</span></div>
+            <div class="preview-sky">
+              <div class="p-drop p1">7<small>× 3</small></div>
+              <div class="p-drop p2">24<small>÷ 6</small></div>
+              <div class="p-drop p3">4<small>× 2</small></div>
+            </div>
+            <div class="preview-answer">8 <span>YOUR ANSWER</span></div>
+            <div class="mini-keypad" aria-hidden="true">
+              <div class="mini-key">7</div><div class="mini-key">8</div><div class="mini-key">9</div>
+              <div class="mini-key">4</div><div class="mini-key">5</div><div class="mini-key">6</div>
+              <div class="mini-key">1</div><div class="mini-key">2</div><div class="mini-key">3</div>
+              <div class="mini-key">0</div><div class="mini-key">ENTER ↵</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="games-section" id="games" aria-labelledby="games-title">
+        <div class="section-head">
+          <h2 id="games-title">Pick a game to grow 🌼</h2>
+          <p>One quick round can make a big difference.</p>
+        </div>
+        <div id="game-list" class="game-list">
+          <!-- New games can be added to the GAMES list in the script below. -->
+        </div>
+      </section>
+
+      <section class="promise-row" aria-label="What makes Math Sprout special">
+        <div class="promise"><div class="promise-icon" aria-hidden="true">🧠</div><div><strong>Practice that adapts</strong><small>The challenge grows as your score grows.</small></div></div>
+        <div class="promise"><div class="promise-icon" aria-hidden="true">🎈</div><div><strong>Playful, not stressful</strong><small>Short rounds, friendly feedback, and happy sounds.</small></div></div>
+        <div class="promise"><div class="promise-icon" aria-hidden="true">🌈</div><div><strong>Made to keep growing</strong><small>A simple home for future games and challenges.</small></div></div>
+      </section>
+    </main>
+    <footer><div class="footer-inner"><span class="footer-brand">🌱 math sprout</span><span>Made for curious minds, one number at a time.</span></div></footer>
+  </div>
+  <script>
+    // Add one object here for each future game; each game can stay in its own standalone HTML file.
+    const GAMES = [
+      {
+        slug: 'raindrops',
+        title: 'Raindrops',
+        label: 'FIRST GAME',
+        category: 'Number skills',
+        description: 'Catch each falling question by solving it before it reaches the bottom. Start with multiplication and division tables, then build up to trickier facts.',
+        tags: ['× Multiplication', '÷ Division', 'Adaptive levels'],
+        href: './games/raindrops.html',
+        art: 'rain'
+      }
+    ];
+    const list = document.getElementById('game-list');
+    list.innerHTML = GAMES.map(game => `
+      <article class="game-card">
+        <div class="game-art" aria-hidden="true">
+          <div class="art-sun"></div><div class="art-drop">6<small>× 4</small></div><div class="art-drop">35</div><div class="art-drop">8</div><div class="art-puddle"></div>
+        </div>
+        <div class="game-info">
+          <div class="card-kicker"><span class="pill">${game.label}</span><span class="pill blue">${game.category}</span></div>
+          <h3>${game.title}</h3>
+          <p>${game.description}</p>
+          <div class="game-meta">${game.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+        </div>
+        <div class="card-action"><a class="btn btn-primary" href="${game.href}">Play now <span aria-hidden="true">→</span></a></div>
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>
