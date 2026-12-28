@@ -64,3 +64,11 @@ Opening `index.html` directly also works for basic gameplay, but the PWA install
 - Add new static resources to `APP_SHELL` in `sw.js` so they are available offline after installation/first load. Bump `CACHE_NAME` in `sw.js` when shipping a new version so installed copies refresh their cache. This update bumps the cache to v3; the service worker activates promptly and refreshes an already-controlled page when it takes control. After deploying, open the installed app while online; if an old screen remains visible, close and reopen it once. Offline play uses the last cached version.
 
 No third-party runtime libraries or external network calls are required.
+
+## Latest gameplay tuning
+
+- **Raindrops** now has one fixed mixed mode. The early levels focus on addition and non-negative subtraction; multiplication arrives later, followed by division, while arithmetic values grow gradually. Sound effects are always enabled and there are no in-game sound-off controls.
+- **Lost in Migration** uses a more recognizable side-profile bird silhouette with a visible beak and wing. Swipe gestures are captured inside the flock board, and overscroll is disabled to prevent downward swipes from triggering page refresh/navigation.
+- **Memory Matrix** hides the corner brain icon and square-count label, removes the found-square tick, and no longer announces grid-size changes in the status line.
+- **Chalkboard Challenge** has a larger, lower equal button and fixed-size answer cards so correct/wrong highlighting does not change the board's apparent dimensions.
+- The service-worker cache version is bumped to `math-sprout-shell-v4` so installed copies can fetch this update.

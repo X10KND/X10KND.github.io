@@ -149,9 +149,7 @@
       .icon-btn { min-height:35px; padding:0 9px; font-size:.78rem; }
       .page-heading { align-items:flex-start; flex-direction:column; gap:14px; padding:15px 0 15px; }
       .heading-copy { font-size:.87rem; }
-      .mode-wrap { align-items:flex-start; width:100%; }
       .mode-switch { width:100%; }
-      .mode-btn { flex:1; padding:9px 5px; font-size:.77rem; }
       .play-layout { display:flex; flex-direction:column; gap:12px; }
       .stage-card { padding:9px; border-radius:20px; }
       .hud { padding:0 1px 8px; }
@@ -183,7 +181,7 @@
       <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">🌱</span><span>math sprout</span></a>
       <div class="top-actions">
         <button class="icon-btn" id="install-btn" type="button">⬇ Install</button>
-        <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn sounds off"><span id="sound-icon" aria-hidden="true">🔊</span><span id="sound-label">Sound on</span></button>
+        
         <button class="icon-btn" id="pause-toggle" type="button" aria-label="Pause game" disabled><span aria-hidden="true">Ⅱ</span> <span id="pause-label">Pause</span></button>
       </div>
     </header>
@@ -196,13 +194,7 @@
           
         </div>
         <div class="mode-wrap">
-          <span class="mode-label">Choose your rain</span>
-          <div class="mode-switch" role="group" aria-label="Math mode">
-            <button class="mode-btn" type="button" data-mode="tables" aria-pressed="true">× ÷ Tables</button>
-            <button class="mode-btn" type="button" data-mode="multiply" aria-pressed="false">× Multiply</button>
-            <button class="mode-btn" type="button" data-mode="divide" aria-pressed="false">÷ Divide</button>
-            <button class="mode-btn" type="button" data-mode="mixed" aria-pressed="false">Mixed + −</button>
-          </div>
+          <span class="mode-label">Mixed rain</span>
         </div>
       </section>
 
@@ -267,7 +259,7 @@
       // Game tuning lives here so difficulty can be adjusted without changing the markup.
       const CONFIG = {
         pointsPerCatch: 10,
-        scoreThresholds: [0, 50, 120, 220, 350, 520],
+        scoreThresholds: [0, 80, 180, 320, 500, 720],
         initialLives: 3,
         baseFallSpeed: 31,          // pixels per second at level 1
         fallSpeedPerLevel: 5.8,
@@ -301,9 +293,9 @@
       let spawnClock = 0;
       let lastFrame = 0;
       let answerBuffer = '';
-      let soundOn = CONFIG.soundDefaultOn;
+      const soundOn = true;
       let statusTimeout = 0;
-      let mode = 'tables';
+      const mode = 'mixed';
       let lastLevel = 1;
       let fieldHeight = 450;
       let fieldWidth = 700;
@@ -311,9 +303,6 @@
       let rainPressure = 0;
       let dropsSinceSun = 0;
 
-      const storedSound = safeStorageGet('math-sprout-sound');
-      if (storedSound === 'off') soundOn = false;
-      updateSoundButton();
       updateHUD();
       updateAnswerDisplay();
 
@@ -333,12 +322,6 @@
           if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
           clip.addEventListener('ended', () => clip.remove(), { once: true });
         } catch (_) { /* Audio is an enhancement; game play does not depend on it. */ }
-      }
-      function updateSoundButton() {
-        el('sound-toggle').setAttribute('aria-pressed', String(soundOn));
-        el('sound-toggle').setAttribute('aria-label', soundOn ? 'Turn sounds off' : 'Turn sounds on');
-        el('sound-icon').textContent = soundOn ? '🔊' : '🔇';
-        el('sound-label').textContent = soundOn ? 'Sound on' : 'Sound off';
       }
       function difficultyLevel() {
         let level = 1;
@@ -370,20 +353,21 @@
         return { text: `${divisor * quotient} ÷ ${divisor}`, answer: quotient, kind: 'divide' };
       }
       function makeQuestion() {
-        let operation = mode;
-        if (mode === 'tables') operation = Math.random() < 0.58 ? 'multiply' : 'divide';
-        if (mode === 'mixed') {
-          const roll = Math.random();
-          operation = roll < 0.47 ? 'multiply' : roll < 0.88 ? 'divide' : roll < 0.94 ? 'add' : 'subtract';
-        }
+        // Learning path: begin with addition/subtraction; introduce tables only after
+        // learners have practised sums, then gradually increase the table share.
+        const level = difficultyLevel();
+        const roll = Math.random();
+        let operation;
+        if (level <= 2) operation = roll < 0.55 ? 'add' : 'subtract';
+        else if (level <= 4) operation = roll < 0.36 ? 'add' : roll < 0.68 ? 'subtract' : 'multiply';
+        else if (level <= 6) operation = roll < 0.28 ? 'add' : roll < 0.52 ? 'subtract' : roll < 0.79 ? 'multiply' : 'divide';
+        else operation = roll < 0.22 ? 'add' : roll < 0.42 ? 'subtract' : roll < 0.72 ? 'multiply' : 'divide';
         if (operation === 'multiply' || operation === 'divide') return randomTableQuestion(operation);
-        // Addition and subtraction grow steadily from small sums to larger mental-math facts.
-        const max = Math.min(100, 10 + (difficultyLevel() - 1) * 7);
-        let a = randomInt(0, max), b = randomInt(0, max);
-        if (operation === 'subtract' && b > a) [a, b] = [b, a];
-        return operation === 'add'
-          ? { text: `${a} + ${b}`, answer: a + b, kind: 'add' }
-          : { text: `${a} − ${b}`, answer: a - b, kind: 'subtract' };
+        const max = Math.min(200, 10 + Math.max(0, level - 1) * 9);
+        const a = randomInt(0, max), b = randomInt(0, max);
+        if (operation === 'add') return { text: `${a} + ${b}`, answer: a + b, kind: 'add' };
+        const high = Math.max(a, b), low = Math.min(a, b);
+        return { text: `${high} − ${low}`, answer: high - low, kind: 'subtract' };
       }
       function makeDrop() {
         const question = makeQuestion();
@@ -518,7 +502,7 @@
         playSound('over');
         updateHUD();
         // FUTURE EXTENSION: call a score-storage service here when persistent profiles are added.
-        onRunFinished({ score, level: difficultyLevel(), bestStreak, mode, completedAt: new Date().toISOString() });
+        onRunFinished({ score, level: difficultyLevel(), bestStreak, mode: 'mixed', completedAt: new Date().toISOString() });
       }
       function onRunFinished(summary) {
         // Intentionally a no-op for now. This is the single hook for future scores / daily challenges.
@@ -672,19 +656,6 @@
         if (toMiss.length) missDrop(toMiss[0]);
         if (state === 'playing') animationId = requestAnimationFrame(gameLoop);
       }
-      function setMode(nextMode) {
-        if (mode === nextMode) return;
-        mode = nextMode;
-        document.querySelectorAll('.mode-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode)));
-        updateHUD();
-        if (state === 'playing') {
-          clearDrops(); rainPressure = 0; dropsSinceSun = 0; makeDrop(); spawnClock = 0;
-          setStatus('Rain mode changed!', 1100);
-        } else if (state === 'ready') {
-          const modeCopy = mode === 'multiply' ? 'Only multiplication facts from tables 0–10.' : mode === 'divide' ? 'Exact division facts built from multiplication tables.' : mode === 'mixed' ? 'A sprinkle of addition and subtraction plus plenty of table facts.' : 'Multiplication and division tables from 0 to 10 are waiting!';
-          el('overlay-copy').textContent = '';
-        }
-      }
 
       el('overlay-action').addEventListener('click', () => {
         playSound('click');
@@ -692,11 +663,6 @@
         else startGame();
       });
       el('pause-toggle').addEventListener('click', () => { playSound('click'); pauseGame(); });
-      el('sound-toggle').addEventListener('click', () => {
-        soundOn = !soundOn; safeStorageSet('math-sprout-sound', soundOn ? 'on' : 'off'); updateSoundButton();
-        if (soundOn) playSound('click');
-      });
-      document.querySelectorAll('.mode-btn').forEach(btn => btn.addEventListener('click', () => { playSound('click'); setMode(btn.dataset.mode); }));
       el('keypad').addEventListener('click', event => {
         const button = event.target.closest('[data-key]');
         if (button) handleKey(button.dataset.key);
