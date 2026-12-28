@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'math-sprout-shell-v5';
+const CACHE_NAME = 'math-sprout-shell-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,12 +11,6 @@ const APP_SHELL = [
   './games/memory-matrix.html',
   './assets/icons/app-icon-192.png',
   './assets/icons/app-icon-512.png',
-  './assets/images/chalkboard-challenge-card.png',
-  './assets/images/lost-in-migration-card.png',
-  './assets/images/memory-matrix-card.png',
-  './assets/images/chalkboard-challenge-hero.webp',
-  './assets/images/lost-in-migration-hero.webp',
-  './assets/images/memory-matrix-hero.webp',
   './assets/audio/start.wav',
   './assets/audio/correct.wav',
   './assets/audio/wrong.wav',
@@ -48,7 +42,7 @@ self.addEventListener('fetch', event => {
       }
       return response;
     }).catch(() => {
-      if (request.mode === 'navigate') return caches.match('./index.html');
+      if (request.mode === 'navigate') return caches.match(request, {ignoreSearch:true}).then(match => match || caches.match('./index.html'));
       throw new Error('This resource is not available offline.');
     });
   }));

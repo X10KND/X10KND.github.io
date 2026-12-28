@@ -186,33 +186,46 @@
       .key.enter { font-size:.78rem; }
       .clear-btn { right:6px; top:5px; }
     }
+    html,body{min-height:100%;min-height:100dvh}
+    .shell{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+    .topbar{min-height:54px;flex-shrink:0}
+    main{flex:1;min-height:0;display:flex;flex-direction:column}
+    .play-layout{flex:1;min-height:0;align-items:stretch;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+    .stage-card{display:flex;flex-direction:column;min-height:0}
+    .sky-field{height:auto;min-height:420px;flex:1}
+    .answer-card{justify-content:flex-start;align-self:stretch}
+    @media(max-width:680px){
+      .shell{width:calc(100% - 14px)}.topbar{min-height:48px;padding:5px 0;flex-wrap:nowrap}
+      .brand{font-size:.86rem}.brand-icon{width:29px;height:29px}.back-link{font-size:.76rem}
+      .icon-btn{min-height:33px;padding:0 8px;font-size:.74rem}
+      .play-layout{gap:7px}
+      .stage-card{flex:1;padding:6px;border-radius:16px}
+      .hud{min-height:34px;padding:0 1px 5px}
+      .hud-chip{padding:4px 7px;font-size:.64rem}
+      .sky-field{height:auto;min-height:clamp(330px,49svh,540px);flex:1;border-radius:13px}
+      .raindrop{width:65px;height:78px}.drop-question{font-size:.88rem}
+      .answer-card{padding:7px;border-radius:14px}
+      .answer-display{min-height:37px;font-size:1.25rem}
+      .keypad{gap:3px;margin-top:5px}
+      .key,.key.enter{min-height:31px;border-radius:8px;font-size:.85rem}
+      .key.utility{font-size:.68rem}.key.enter{font-size:.73rem}
+    }
     @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
   </style>
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
-      <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Home</a>
+      <a class="back-link" href="../index.html">Home</a>
       <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">🌱</span><span>math sprout</span></a>
       <div class="top-actions">
-        <button class="icon-btn" id="install-btn" type="button">⬇ Install</button>
+        <button class="icon-btn" id="install-btn" type="button">Install</button>
         
         <button class="icon-btn" id="pause-toggle" type="button" aria-label="Pause game" disabled><span aria-hidden="true">Ⅱ</span> <span id="pause-label">Pause</span></button>
       </div>
     </header>
 
     <main>
-      <section class="page-heading" aria-labelledby="game-title">
-        <div>
-          <div class="overline">THE NUMBER GARDEN · GAME 01</div>
-          <h1 id="game-title">Raindrops <span aria-hidden="true">🌧️</span></h1>
-          
-        </div>
-        <div class="mode-wrap">
-          <span class="mode-label">Mixed rain</span>
-        </div>
-      </section>
-
       <section class="play-layout" aria-label="Raindrops game">
         <div class="stage-card">
           <div class="hud">
@@ -231,7 +244,7 @@
                 <div class="overlay-emoji" id="overlay-emoji">🌧️</div>
                 <h2 id="overlay-title">Ready, set, rain!</h2>
                 <p id="overlay-copy"></p>
-                <button class="primary-btn" id="overlay-action" type="button">Let’s play →</button>
+                <button class="primary-btn" id="overlay-action" type="button">Let’s play</button>
                 <div class="overlay-tip" id="overlay-tip" hidden></div>
               </div>
             </div>
@@ -244,8 +257,8 @@
             <button class="key" type="button" data-key="7">7</button><button class="key" type="button" data-key="8">8</button><button class="key" type="button" data-key="9">9</button>
             <button class="key" type="button" data-key="4">4</button><button class="key" type="button" data-key="5">5</button><button class="key" type="button" data-key="6">6</button>
             <button class="key" type="button" data-key="1">1</button><button class="key" type="button" data-key="2">2</button><button class="key" type="button" data-key="3">3</button>
-            <button class="key utility" type="button" data-key="clear">Clear</button><button class="key" type="button" data-key="0">0</button><button class="key utility" type="button" data-key="back">⌫</button>
-            <button class="key enter" type="button" data-key="enter">ENTER <span aria-hidden="true">↵</span></button>
+            <button class="key utility" type="button" data-key="clear">Clear</button><button class="key" type="button" data-key="0">0</button><button class="key utility" type="button" data-key="back">Back</button>
+            <button class="key enter" type="button" data-key="enter">ENTER</button>
           </div>
         </aside>
       </section>
@@ -336,7 +349,7 @@
       }
       function currentDifficulty() {
         const level = difficultyLevel();
-        const maxFactor = level <= 1 ? 5 : level === 2 ? 7 : 10;
+        const maxFactor = level <= 1 ? 4 : level === 2 ? 6 : 10;
         return {
           level,
           maxFactor,
@@ -356,20 +369,20 @@
         // Division questions are always exact facts from multiplication tables; never divide by zero.
         const divisor = randomInt(1, max || 1);
         const quotient = randomInt(0, max);
-        return { text: `${divisor * quotient} ÷ ${divisor}`, answer: quotient, kind: 'divide' };
+        return { text: `${divisor * quotient} / ${divisor}`, answer: quotient, kind: 'divide' };
       }
       function makeQuestion() {
-        // Learning path: begin with addition/subtraction; introduce tables only after
-        // learners have practised sums, then gradually increase the table share.
+        // Division appears from the first round. Addition/subtraction stay in a
+        // gentle range while multiplication and broader tables join gradually.
         const level = difficultyLevel();
         const roll = Math.random();
         let operation;
-        if (level <= 2) operation = roll < 0.55 ? 'add' : 'subtract';
-        else if (level <= 4) operation = roll < 0.36 ? 'add' : roll < 0.68 ? 'subtract' : 'multiply';
-        else if (level <= 6) operation = roll < 0.28 ? 'add' : roll < 0.52 ? 'subtract' : roll < 0.79 ? 'multiply' : 'divide';
-        else operation = roll < 0.22 ? 'add' : roll < 0.42 ? 'subtract' : roll < 0.72 ? 'multiply' : 'divide';
+        if (level === 1) operation = roll < 0.46 ? 'add' : roll < 0.88 ? 'subtract' : 'divide';
+        else if (level === 2) operation = roll < 0.32 ? 'add' : roll < 0.58 ? 'subtract' : roll < 0.80 ? 'divide' : 'multiply';
+        else if (level <= 4) operation = roll < 0.27 ? 'add' : roll < 0.50 ? 'subtract' : roll < 0.76 ? 'multiply' : 'divide';
+        else operation = roll < 0.22 ? 'add' : roll < 0.43 ? 'subtract' : roll < 0.72 ? 'multiply' : 'divide';
         if (operation === 'multiply' || operation === 'divide') return randomTableQuestion(operation);
-        const max = Math.min(200, 10 + Math.max(0, level - 1) * 9);
+        const max = Math.min(35, 10 + Math.max(0, level - 1) * 5);
         const a = randomInt(0, max), b = randomInt(0, max);
         if (operation === 'add') return { text: `${a} + ${b}`, answer: a + b, kind: 'add' };
         const high = Math.max(a, b), low = Math.min(a, b);
@@ -470,7 +483,7 @@
       function pauseGame() {
         if (state === 'playing') {
           state = 'paused';
-          showOverlay('Take a little breather', 'Your raindrops are waiting right where they are. Ready when you are!', 'Keep playing →', '☁️', 'Tip: you can pause any time.');
+          showOverlay('Take a little breather', 'Your raindrops are waiting right where they are. Ready when you are!', 'Keep playing', '☁️', 'Tip: you can pause any time.');
           el('pause-label').textContent = 'Resume';
           updateHUD();
         } else if (state === 'paused') {
@@ -482,7 +495,7 @@
       function finishGame() {
         state = 'over';
         const copy = `You scored ${score} points. ${score >= 100 ? 'Fantastic focus!' : 'Every drop is practice — let’s grow that score next round!'}`;
-        showOverlay('Lovely playing!', copy, 'Play again ↻', '🌈', `Best streak this round: ${bestStreak}.`);
+        showOverlay('Lovely playing!', copy, 'Play again', '🌈', `Best streak this round: ${bestStreak}.`);
         playSound('over');
         updateHUD();
         // FUTURE EXTENSION: call a score-storage service here when persistent profiles are added.

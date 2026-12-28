@@ -1,6 +1,32 @@
 /* Shared PWA setup and install button for the homepage and all game pages. */
 (() => {
   'use strict';
+  // Keep one anonymous, 8-character ID on this device. It is local-only for now;
+  // no identifier or browsing activity is transmitted to a server by this project.
+  const ANONYMOUS_ID_KEY = 'mathSproutAnonymousId';
+  function makeAnonymousId() {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let id = '';
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(8);
+      window.crypto.getRandomValues(bytes);
+      for (const byte of bytes) id += alphabet[byte % alphabet.length];
+    } else {
+      for (let i = 0; i < 8; i++) id += alphabet[Math.floor(Math.random() * alphabet.length)];
+    }
+    return id;
+  }
+  try {
+    let anonymousId = window.localStorage.getItem(ANONYMOUS_ID_KEY);
+    if (!/^[A-Za-z0-9]{8}$/.test(anonymousId || '')) {
+      anonymousId = makeAnonymousId();
+      window.localStorage.setItem(ANONYMOUS_ID_KEY, anonymousId);
+    }
+    window.mathSproutAnonymousId = anonymousId;
+  } catch (_) {
+    window.mathSproutAnonymousId = null;
+  }
+
   const installButton = document.getElementById('install-btn');
   const script = [...document.scripts].find(item => /(?:^|\/)pwa\.js(?:\?|$)/.test(item.src));
   const appRoot = script ? new URL('.', script.src) : new URL('./', location.href);
@@ -15,7 +41,7 @@
     installPrompt = event;
     if (installButton) {
       installButton.hidden = false;
-      installButton.textContent = '⬇ Install app';
+      installButton.textContent = 'Install app';
       installButton.setAttribute('aria-label', 'Install Math Sprout on this device');
     }
   });
