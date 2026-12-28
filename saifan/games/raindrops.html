@@ -79,10 +79,7 @@
     .drop-border { fill:rgba(255,255,255,.98); }
     .drop-fill { fill:#214d65; stroke:rgba(255,255,255,.28); stroke-width:1; }
     .raindrop[data-tone="blue"] .drop-fill { fill:#277e9e; }
-    .raindrop[data-tone="yellow"] .drop-fill { fill:#ffd15c; }
-    .raindrop[data-tone="mint"] .drop-fill { fill:#3a9b91; }
     .drop-question { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.04rem; line-height:1.1; font-weight:900; letter-spacing:-.03em; text-align:center; color:white; padding:9px 7px 0; text-shadow:0 1px 1px rgba(15,54,70,.18); }
-    .raindrop[data-tone="yellow"] .drop-question { color:#24465b; text-shadow:none; }
     .raindrop.is-target .drop-fill { stroke:rgba(255,255,255,.9); stroke-width:2.8; }
     .raindrop.popping { animation: pop .24s ease-out forwards; pointer-events: none; }
     @keyframes pop { to { opacity:0; scale:1.4; rotate:10deg; } }
@@ -120,6 +117,22 @@
     .below-row span { display:inline-flex; align-items:center; gap:7px; }
     .below-row strong { color:#4f7186; }
     .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    /* Only blue drops are normal targets; the warm circular sun is a rare bonus. */
+    .heading-copy,.hint,.below-row,.mode-label,.overlay-tip,.overline{display:none!important}
+    .page-heading{padding:6px 0 8px;align-items:center}
+    .play-layout{padding-bottom:12px}
+    .rain-line{height:36px;border-top:7px solid #147f9d;background:linear-gradient(180deg,rgba(48,184,198,.44),rgba(24,135,158,.75));box-shadow:0 -3px 0 #fff,0 -10px 17px rgba(24,112,137,.18)}
+    .rain-line::before{top:-9px;height:5px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.98) 0 22px,rgba(255,255,255,.55) 22px 36px)}
+    .raindrop{width:78px;height:92px;transition:filter .12s;will-change:transform;transform:translate3d(0,0,0)}
+    .drop-fill{fill:#247f9d;stroke:rgba(255,255,255,.44);stroke-width:1.3}
+    .sun-drop{position:absolute;z-index:3;width:78px;height:78px;padding:0;border:0;background:transparent;filter:drop-shadow(0 3px 4px rgba(169,112,20,.18));will-change:transform;transform:translate3d(0,0,0);animation:sunDrift 2.4s ease-in-out infinite alternate}
+    .sun-rays{position:absolute;inset:-8px;border-radius:50%;background:repeating-conic-gradient(#ffb72e 0deg 9deg,transparent 9deg 25deg);animation:rayTurn 14s linear infinite}
+    .sun-core{position:absolute;inset:8px;border:3px solid #fff0a8;border-radius:50%;background:#ffd34d;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(210,128,20,.12)}
+    .sun-drop .drop-question{color:#624415;text-shadow:none;font-size:.84rem;line-height:1.02;padding:0;inset:0;display:flex;align-items:center;justify-content:center}
+    .sun-drop.popping{animation:sunPop .38s ease-out forwards;pointer-events:none}
+    .sky-field.sun-drying .cloud{opacity:.15;transition:opacity .4s}
+    @keyframes rayTurn{to{transform:rotate(360deg)}}@keyframes sunDrift{from{margin-top:-2px}to{margin-top:4px}}@keyframes sunPop{to{opacity:0;scale:1.6;rotate:12deg}}
+    @media(max-width:680px){.page-heading{padding:6px 0 8px}.raindrop{width:68px;height:82px}.sun-drop{width:70px;height:70px}.sky-field{height:clamp(300px,43vh,430px);min-height:300px}.answer-card{padding:11px}.answer-display{min-height:52px}.key{min-height:42px}.key.enter{min-height:42px}.play-layout{gap:8px}.progress-wrap{padding-top:8px}}
     @media(max-width:860px) {
       .play-layout { grid-template-columns:minmax(0,1fr) 250px; gap:12px; }
       .answer-card { padding:17px 13px 14px; }
@@ -180,7 +193,7 @@
         <div>
           <div class="overline">THE NUMBER GARDEN · GAME 01</div>
           <h1 id="game-title">Raindrops <span aria-hidden="true">🌧️</span></h1>
-          <p class="heading-copy">Solve the question in each drop before it reaches the waterline.</p>
+          
         </div>
         <div class="mode-wrap">
           <span class="mode-label">Choose your rain</span>
@@ -205,16 +218,16 @@
             </div>
           </div>
           <div class="sky-field" id="sky-field" aria-label="Falling math questions">
-            <div class="sun-glow" aria-hidden="true"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+            <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
             <div id="status-message" class="status-message hidden" role="status" aria-live="polite">You’ve got this!</div>
             <div class="rain-line" aria-label="Waterline"></div>
             <div class="start-overlay" id="start-overlay">
               <div class="overlay-card">
-                <div class="overlay-emoji" id="overlay-emoji">🌦️</div>
+                <div class="overlay-emoji" id="overlay-emoji">🌧️</div>
                 <h2 id="overlay-title">Ready, set, rain!</h2>
-                <p id="overlay-copy">Solve the falling facts and catch the drops. Multiplication and division tables from 0 to 10 are waiting!</p>
+                <p id="overlay-copy"></p>
                 <button class="primary-btn" id="overlay-action" type="button">Let’s play →</button>
-                <div class="overlay-tip" id="overlay-tip">Tip: use your keyboard or the number pad.</div>
+                <div class="overlay-tip" id="overlay-tip" hidden></div>
               </div>
             </div>
           </div>
@@ -227,16 +240,14 @@
             <button class="key" type="button" data-key="4">4</button><button class="key" type="button" data-key="5">5</button><button class="key" type="button" data-key="6">6</button>
             <button class="key" type="button" data-key="1">1</button><button class="key" type="button" data-key="2">2</button><button class="key" type="button" data-key="3">3</button>
             <button class="key utility" type="button" data-key="clear">Clear</button><button class="key" type="button" data-key="0">0</button><button class="key utility" type="button" data-key="back">⌫</button>
-            <button class="key enter" type="button" data-key="enter">Catch it <span aria-hidden="true">↵</span></button>
+            <button class="key enter" type="button" data-key="enter">ENTER <span aria-hidden="true">↵</span></button>
           </div>
-          <div class="hint"><span class="hint-icon" aria-hidden="true">💡</span><span>Right answer? <strong>Pop!</strong> Earn points and your next drops get a little quicker.</span></div>
-          <div class="progress-wrap">
+            <div class="progress-wrap">
             <div class="progress-label"><span>Next level</span><span id="progress-text">0 / 50 points</span></div>
             <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
           </div>
         </aside>
       </section>
-      <div class="below-row"><span>🎯 Focus: <strong id="focus-label">Multiplication & division tables</strong></span><span>⌨️ Keyboard works too: <strong>0–9 · Enter · Backspace</strong></span></div>
       <p class="sr-only" id="sr-announcer" aria-live="polite"></p>
     </main>
   </div>
@@ -279,7 +290,6 @@
         start: el('sound-start'), correct: el('sound-correct'), wrong: el('sound-wrong'),
         miss: el('sound-miss'), level: el('sound-level'), over: el('sound-over'), click: el('sound-click')
       };
-      const tones = ['blue', 'navy', 'mint', 'yellow'];
       let state = 'ready'; // ready | playing | breather | paused | over
       let breatherTimeout = 0;
       let score = 0;
@@ -298,6 +308,8 @@
       let fieldHeight = 450;
       let fieldWidth = 700;
       let animationId = 0;
+      let rainPressure = 0;
+      let dropsSinceSun = 0;
 
       const storedSound = safeStorageGet('math-sprout-sound');
       if (storedSound === 'off') soundOn = false;
@@ -366,7 +378,7 @@
         }
         if (operation === 'multiply' || operation === 'divide') return randomTableQuestion(operation);
         // Addition and subtraction grow steadily from small sums to larger mental-math facts.
-        const max = Math.min(100, 10 + (difficultyLevel() - 1) * 10);
+        const max = Math.min(100, 10 + (difficultyLevel() - 1) * 7);
         let a = randomInt(0, max), b = randomInt(0, max);
         if (operation === 'subtract' && b > a) [a, b] = [b, a];
         return operation === 'add'
@@ -378,34 +390,50 @@
         const node = document.createElement('button');
         node.type = 'button';
         node.className = 'raindrop';
-        node.dataset.tone = tones[randomInt(0, tones.length - 1)];
+        node.dataset.tone = 'blue';
         node.setAttribute('aria-label', `Question ${question.text}`);
         node.innerHTML = `<svg class="drop-shape" viewBox="0 0 82 96" aria-hidden="true" focusable="false"><path class="drop-border" d="M41 3 C31 18 7 43 7 59 C7 78 22 92 41 92 C60 92 75 78 75 59 C75 43 51 18 41 3 Z"/><path class="drop-fill" d="M41 8 C32 22 12 45 12 59 C12 75 25 87 41 87 C57 87 70 75 70 59 C70 45 50 22 41 8 Z"/></svg><span class="drop-question">${question.text}</span>`;
         const margin = 5;
-        const left = randomInt(margin, Math.max(margin, Math.floor(fieldWidth - 90)));
+        const left = randomInt(margin, Math.max(margin, Math.floor(fieldWidth - 86)));
         const drop = {
           id: nextDropId++, node, text: question.text, answer: question.answer, kind: question.kind,
-          x: left, y: 8, speed: 0.9 + Math.random() * 0.2,
-          height: 96, resolved: false
+          x: left, y: 2, speed: 0.9 + Math.random() * 0.2,
+          height: 92, resolved: false
         };
         node.style.left = `${drop.x}px`;
         node.style.top = `0px`;
         node.style.transform = `translate3d(0, ${drop.y}px, 0)`;
-        node.addEventListener('click', () => {
-          // Tapping a drop puts its answer into the keypad focus without revealing the answer.
-          answerDisplay.classList.remove('empty');
-          setStatus(`Solve ${drop.text}, then type your answer!`, 1400);
-          el('answer-value').focus?.();
-        });
         field.appendChild(node);
         drops.push(drop);
+      }
+      function makeSunDrop() {
+        if (drops.some(drop => drop.kind === 'sun')) return;
+        const question = makeQuestion();
+        const node = document.createElement('button');
+        node.type = 'button';
+        node.className = 'sun-drop';
+        node.setAttribute('aria-label', `Bonus sun question ${question.text}`);
+        node.innerHTML = `<span class="sun-rays" aria-hidden="true"></span><span class="sun-core"><span class="drop-question">${question.text}</span></span>`;
+        const left = randomInt(8, Math.max(8, Math.floor(fieldWidth - 86)));
+        const safeMaxY = Math.max(58, Math.min(Math.floor(fieldHeight * .45), fieldHeight - 150));
+        const y = randomInt(52, safeMaxY);
+        const drop = {id:nextDropId++,node,text:question.text,answer:question.answer,kind:'sun',x:left,y,speed:0,height:78,resolved:false,expiresAt:performance.now()+7200};
+        node.style.left = `${drop.x}px`;
+        node.style.top = '0px';
+        node.style.transform = `translate3d(0, ${drop.y}px, 0)`;
+        node.addEventListener('click', () => setStatus(`Bonus sun: ${drop.text}`, 1200));
+        field.appendChild(node);
+        drops.push(drop);
+        rainPressure = 0;
+        dropsSinceSun = 0;
+        setStatus('A sunshine bonus! ☀️', 1500);
       }
       function syncFieldSize() {
         const rect = field.getBoundingClientRect();
         fieldHeight = rect.height || 450;
         fieldWidth = rect.width || 700;
         drops.forEach(drop => {
-          drop.x = Math.max(3, Math.min(drop.x, fieldWidth - 88));
+          drop.x = Math.max(3, Math.min(drop.x, fieldWidth - (drop.kind === 'sun' ? 82 : 86)));
           drop.node.style.left = `${drop.x}px`;
         });
       }
@@ -429,7 +457,6 @@
         }
         el('pause-toggle').disabled = !(state === 'playing' || state === 'paused');
         el('pause-label').textContent = state === 'paused' ? 'Resume' : 'Pause';
-        el('focus-label').textContent = mode === 'tables' ? 'Multiplication & division tables' : mode === 'multiply' ? 'Multiplication tables 0–10' : mode === 'divide' ? 'Exact division facts' : 'Addition, subtraction & tables';
       }
       function updateAnswerDisplay() {
         answerValue.textContent = answerBuffer || '—';
@@ -452,12 +479,12 @@
       }
       function clearDrops() {
         // Also remove drops still fading out after a correct answer so a mode change is truly clean.
-        field.querySelectorAll('.raindrop').forEach(node => node.remove());
+        field.querySelectorAll('.raindrop, .sun-drop').forEach(node => node.remove());
         drops = [];
       }
       function resetGame() {
         clearTimeout(breatherTimeout);
-        score = 0; lives = CONFIG.initialLives; streak = 0; bestStreak = 0; spawnClock = 0; answerBuffer = ''; lastLevel = 1; nextDropId = 1;
+        score = 0; lives = CONFIG.initialLives; streak = 0; bestStreak = 0; spawnClock = 0; answerBuffer = ''; lastLevel = 1; nextDropId = 1; rainPressure = 0; dropsSinceSun = 0;
         clearDrops(); updateAnswerDisplay(); updateHUD();
       }
       function startGame() {
@@ -468,7 +495,7 @@
         syncFieldSize();
         makeDrop();
         spawnClock = 900;
-        setStatus('Catch your first drop!', 1800);
+        statusMessage.classList.add('hidden');
         if (!animationId) animationId = requestAnimationFrame(gameLoop);
         updateHUD();
       }
@@ -508,18 +535,46 @@
         }
       }
       function catchDrop(drop) {
-        if (!drop || drop.resolved) return;
+        if (!drop || drop.resolved || state !== 'playing') return;
         drop.resolved = true;
+        if (drop.kind === 'sun') {
+          // Solving the rare sun dries up the field and gives the player a brief clear-sky break.
+          clearDrops();
+          score += CONFIG.pointsPerCatch + 15 + Math.min(10, Math.max(0, streak - 2));
+          streak += 1;
+          bestStreak = Math.max(bestStreak, streak);
+          rainPressure = 0; dropsSinceSun = 0; spawnClock = 0;
+          answerBuffer = ''; updateAnswerDisplay(); updateHUD();
+          playSound('level');
+          setStatus('Sunshine! The sky is dry! ☀️', 1400);
+          announce(`Sunshine bonus! The sky is clear. Score ${score}.`);
+          field.classList.add('sun-drying');
+          if (animationId) cancelAnimationFrame(animationId);
+          animationId = 0;
+          state = 'drying';
+          clearTimeout(breatherTimeout);
+          breatherTimeout = window.setTimeout(() => {
+            field.classList.remove('sun-drying');
+            if (state !== 'drying') return;
+            state = 'playing';
+            lastFrame = performance.now();
+            makeDrop();
+            animationId = requestAnimationFrame(gameLoop);
+            updateHUD();
+          }, 900);
+          return;
+        }
         drop.node.classList.add('popping');
         setTimeout(() => drop.node.remove(), 240);
         drops = drops.filter(item => item !== drop);
         score += CONFIG.pointsPerCatch + Math.min(10, Math.max(0, streak - 2));
         streak += 1;
+        rainPressure = Math.max(0, rainPressure - 0.8);
         bestStreak = Math.max(bestStreak, streak);
         maybeLevelUp();
         updateHUD();
         playSound('correct');
-        setStatus(streak >= 3 ? `Nice streak! ×${streak} 🌟` : 'Pop! Great catch! ✨', 1150);
+        setStatus(streak >= 3 ? `Nice streak! ×${streak} 🌟` : 'Pop! ✨', 900);
         announce(`Correct! ${drop.text}. Score ${score}.`);
         answerBuffer = ''; updateAnswerDisplay();
       }
@@ -527,9 +582,10 @@
         if (state !== 'playing') return;
         if (!answerBuffer.length) { setStatus('Type a number first 😊', 1200); return; }
         const answer = Number(answerBuffer);
-        const matches = drops.filter(drop => !drop.resolved && drop.answer === answer).sort((a,b) => b.y - a.y);
+        const matches = drops.filter(drop => !drop.resolved && drop.answer === answer);
         if (matches.length) {
-          catchDrop(matches[0]);
+          const sunMatch = matches.find(drop => drop.kind === 'sun');
+          catchDrop(sunMatch || matches.sort((a,b) => b.y - a.y)[0]);
         } else {
           streak = 0;
           playSound('wrong');
@@ -555,6 +611,7 @@
         // A single splash costs one life and clears the entire sky, giving the player a short breather.
         drop.resolved = true;
         clearDrops();
+        rainPressure = 0; dropsSinceSun = 0;
         lives -= 1; streak = 0; answerBuffer = ''; updateAnswerDisplay(); updateHUD();
         playSound('miss');
         announce(`A drop reached the waterline. ${lives} lives remaining.`);
@@ -586,14 +643,31 @@
         spawnClock += dt * 1000;
         if (spawnClock >= diff.spawnMs && drops.length < diff.maxDrops) {
           spawnClock = 0;
-          makeDrop();
+          const blueCount = drops.filter(drop => drop.kind !== 'sun').length;
+          // Pressure grows most when multiple blue drops are competing for attention.
+          rainPressure = Math.min(10, rainPressure + (blueCount >= 2 ? 1.45 : 0.55) + (diff.level >= 3 ? 0.18 : 0));
+          dropsSinceSun += 1;
+          const sunReady = rainPressure >= 4.8 && dropsSinceSun >= 5 && !drops.some(drop => drop.kind === 'sun');
+          if (sunReady && Math.random() < 0.42) makeSunDrop();
+          else makeDrop();
         }
         const toMiss = [];
+        const expired = [];
         for (const drop of drops) {
           if (drop.resolved) continue;
+          if (drop.kind === 'sun') {
+            if (now >= drop.expiresAt) expired.push(drop);
+            continue;
+          }
           drop.y += drop.speed * diff.speed * dt;
           drop.node.style.transform = `translate3d(0, ${drop.y.toFixed(2)}px, 0)`;
           if (drop.y + drop.height >= fieldHeight - 32) toMiss.push(drop);
+        }
+        for (const drop of expired) {
+          drop.resolved = true;
+          drop.node.classList.add('popping');
+          setTimeout(() => drop.node.remove(), 250);
+          drops = drops.filter(item => item !== drop);
         }
         if (toMiss.length) missDrop(toMiss[0]);
         if (state === 'playing') animationId = requestAnimationFrame(gameLoop);
@@ -604,11 +678,11 @@
         document.querySelectorAll('.mode-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode)));
         updateHUD();
         if (state === 'playing') {
-          clearDrops(); makeDrop(); spawnClock = 0;
+          clearDrops(); rainPressure = 0; dropsSinceSun = 0; makeDrop(); spawnClock = 0;
           setStatus('Rain mode changed!', 1100);
         } else if (state === 'ready') {
           const modeCopy = mode === 'multiply' ? 'Only multiplication facts from tables 0–10.' : mode === 'divide' ? 'Exact division facts built from multiplication tables.' : mode === 'mixed' ? 'A sprinkle of addition and subtraction plus plenty of table facts.' : 'Multiplication and division tables from 0 to 10 are waiting!';
-          el('overlay-copy').textContent = `Solve the falling facts and catch the drops. ${modeCopy}`;
+          el('overlay-copy').textContent = '';
         }
       }
 

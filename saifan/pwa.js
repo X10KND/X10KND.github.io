@@ -45,6 +45,17 @@
   }
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    // If an installed app already had a controlling worker, refresh the document
+    // once when a replacement worker takes control so its HTML matches the new cache.
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshingForUpdate = false;
+    if (hadController) {
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshingForUpdate) return;
+        refreshingForUpdate = true;
+        window.location.reload();
+      });
+    }
     const workerUrl = new URL('sw.js', appRoot);
     navigator.serviceWorker.register(workerUrl.href, { scope: appRoot.pathname }).catch(() => {
       // The site still works online if a browser blocks service workers.

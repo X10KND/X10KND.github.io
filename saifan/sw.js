@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'math-sprout-shell-v1';
+const CACHE_NAME = 'math-sprout-shell-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -14,6 +14,9 @@ const APP_SHELL = [
   './assets/images/chalkboard-challenge-card.png',
   './assets/images/lost-in-migration-card.png',
   './assets/images/memory-matrix-card.png',
+  './assets/images/chalkboard-challenge-hero.webp',
+  './assets/images/lost-in-migration-hero.webp',
+  './assets/images/memory-matrix-hero.webp',
   './assets/audio/start.wav',
   './assets/audio/correct.wav',
   './assets/audio/wrong.wav',

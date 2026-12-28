@@ -32,35 +32,35 @@ Opening `index.html` directly also works for basic gameplay, but the PWA install
 - Choose multiplication/division tables, multiplication only, division only, or mixed mode.
 - Multiplication and exact division use tables from 0–10. The available table range increases with score.
 - Addition and subtraction gradually grow to larger numbers as the difficulty level increases.
-- Falling speed and drop frequency adapt to score. When any drop touches the waterline, one life is lost, all drops clear, and rain pauses briefly before restarting.
+- Only blue drops are normal targets. Falling speed and frequency adapt to score. When a blue drop touches the waterline, one life is lost, all targets clear, and rain pauses briefly.
+- Rare circular sun bonuses can appear as rain pressure builds. Solving the sun dries up the whole field for a short breather and gives bonus points.
 - Use the on-screen keypad or keyboard digits, Enter, and Backspace.
 - Three lives per run.
 
 ### Chalkboard Challenge
 
-- Choose whether the left value is greater, the right value is greater, or the values are equal.
+- Tap the top or bottom value directly, or tap = when the values are equal. Wrong choices briefly highlight the correct answer.
 - Starts with small numbers and gradually introduces addition, subtraction, multiplication, exact division, and two-step expressions.
 - Starts with 60 seconds; every correct answer adds 5 seconds. Three lives.
 - Keyboard shortcuts: left arrow, down arrow for equal, right arrow.
 
 ### Lost in Migration
 
-- Follow the golden lead bird in a busy flock.
-- Swipe on the flock, tap a direction button, or use a keyboard arrow key.
+- Follow the independent central bird in a five-bird horizontal/vertical line or a V formation rotated in 90-degree steps; the four surrounding birds all point in the same decoy direction.
+- Swipe on the flock or press a keyboard arrow key.
 - Starts with 60 seconds; every correct direction adds 5 seconds. Three lives.
 
 ### Memory Matrix
 
-- Starts at 3×3 with several highlighted cells shown for a limited time, then hidden.
-- There is no answer timer. Find every highlighted cell from memory.
-- A wrong tap ends that board and costs one life. Three mistakes end the run.
-- Successful rounds increase the grid size every two boards and reduce the pattern display time.
+- Starts at 3×3 with a 2.5-second pattern display; there is no answer timer.
+- A wrong tap ends that board, costs one life, shrinks the grid by one (minimum 3×3), and increases the next show time.
+- Four consecutive successful boards grow the grid; every three successful boards gradually shorten the show time. A mistake shrinks the grid one step and adds 450ms to the next display time.
 
 ## Easy extension points
 
 - To add a new game, create a standalone HTML file under `games/` and add its metadata to the `GAMES` array in `index.html`.
 - Keep CSS and JavaScript inside that game file if you want the game to stay easy to copy and modify.
 - Each game has an `onRunFinished(summary)` no-op hook for a future score service, profiles, or daily challenges. No score history or daily challenge system is connected today.
-- Add new static resources to `APP_SHELL` in `sw.js` so they are available offline after installation/first load. Bump `CACHE_NAME` in `sw.js` when shipping a new version so installed copies refresh their cache.
+- Add new static resources to `APP_SHELL` in `sw.js` so they are available offline after installation/first load. Bump `CACHE_NAME` in `sw.js` when shipping a new version so installed copies refresh their cache. This update bumps the cache to v3; the service worker activates promptly and refreshes an already-controlled page when it takes control. After deploying, open the installed app while online; if an old screen remains visible, close and reopen it once. Offline play uses the last cached version.
 
 No third-party runtime libraries or external network calls are required.
